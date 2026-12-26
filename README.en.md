@@ -56,7 +56,7 @@ Update `version` in `plugin.json`, commit the change, and push a matching tag su
 
 ## License
 
-[AGPL-3.0](LICENSE)
+[AGPL-3.0 + No-Claude Addendum](LICENSE)
 
 ---
 

@@ -56,7 +56,7 @@
 
 ## 许可证
 
-[AGPL-3.0](LICENSE)
+[AGPL-3.0 + No-Claude Addendum](LICENSE)
 
 ---
 
