@@ -1,59 +1,59 @@
 <h1 align="center">DevTools on F12</h1>
 
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
   <img src="icon.svg" width="180" height="180" alt="DevTools on F12">
 </p>
 
-<p align="center"><strong>Press F12 to open DevTools in a separate window for the current Claude view.</strong></p>
+<p align="center"><strong>按下 F12，为当前 Claude 页面打开独立的开发者工具窗口。</strong></p>
 
 <p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#shortcuts">Shortcuts</a> ·
-  <a href="#troubleshooting">Troubleshooting</a> ·
-  <a href="#releases">Releases</a> ·
-  <a href="#license">License</a>
+  <a href="#安装">安装</a> ·
+  <a href="#快捷键">快捷键</a> ·
+  <a href="#常见问题">常见问题</a> ·
+  <a href="#发布">发布</a> ·
+  <a href="#许可证">许可证</a>
 </p>
 
-An official [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC) plugin, maintained by the LiteLoaderCC organization. This project is not affiliated with Anthropic.
+这是 [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/README.md) 官方插件，由 LiteLoaderCC 组织维护，与 Anthropic 无关。
 
-## Installation
+## 安装
 
-1. Make sure LiteLoaderCC is installed and enabled in Claude Desktop.
-2. Download the plugin ZIP from [GitHub Releases](https://github.com/LiteLoaderCC/LiteloaderCC-devtools/releases) and extract it.
-3. Move the entire `devtools-plugin` folder into the plugins directory for your platform, then restart Claude.
+1. 确认 Claude Desktop 已安装并启用 LiteLoaderCC。
+2. 从 [GitHub Releases](https://github.com/LiteLoaderCC/LiteloaderCC-Devtools/releases) 下载插件 ZIP 并解压。
+3. 把整个 `devtools-plugin` 文件夹放进对应系统的插件目录，然后重启 Claude。
 
-| Platform | Default plugins directory |
+| 平台 | 默认插件目录 |
 | --- | --- |
 | Windows | `%APPDATA%\LiteLoaderCC\plugins\` |
 | macOS | `~/Library/Application Support/LiteLoaderCC/plugins/` |
 
-For updates, open **Claude Settings → LiteLoaderCC**.
+后续可在 **Claude 设置 → LiteLoaderCC** 主页更新插件。
 
-## Shortcuts
+## 快捷键
 
-| Platform | Primary | Alternative |
+| 平台 | 主快捷键 | 备用快捷键 |
 | --- | --- | --- |
 | Windows | <kbd>F12</kbd> | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> |
 | macOS | <kbd>F12</kbd> | <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> |
 
-Click the Claude view you want to inspect, then press either shortcut. To close DevTools, return to the same Claude view and press the shortcut again, or close the DevTools window directly. The shortcuts do not fire while DevTools has focus.
+先点一下要查看的 Claude 页面，再按任一快捷键。要关闭 DevTools，回到原页面再按一次，或直接关闭 DevTools 窗口。焦点在 DevTools 窗口内时，快捷键不会触发。
 
-Under **Claude Settings → LiteLoaderCC → DevTools on F12**, you can turn each shortcut on or off independently. Changes take effect immediately.
+在 **Claude 设置 → LiteLoaderCC → DevTools on F12** 中可以分别开关两个快捷键，修改后立即生效。
 
-## Troubleshooting
+## 常见问题
 
-The plugin handles `before-input-event` in the main process for the `webContents` receiving keyboard input. This does not depend on the page’s `contextIsolation` or `sandbox` settings.
+插件在主进程通过 `before-input-event` 监听快捷键。快捷键只作用于当前接收键盘输入的 `webContents`，不依赖页面的 `contextIsolation` 或 `sandbox` 设置。
 
-- **DevTools won’t open:** Windows or views created with `devTools: false` cannot open DevTools. The log shows `isOpened=false`.
-- **Where to look:** Search for `[devtools-plugin]` in `<pluginHome>/plugin-host.log`.
-- **Checking the result in a script:** The `toggle-focused` RPC returns `{ ok, id, opened }`. Because DevTools opens asynchronously, `opened` can initially be `false`. Check the log entry written about 300 ms later.
+- **打不开 DevTools？** 以 `devTools: false` 创建的窗口或视图无法打开 DevTools，日志会显示 `isOpened=false`。
+- **去哪看日志？** 在 `<pluginHome>/plugin-host.log` 中搜索 `[devtools-plugin]`。
+- **脚本返回值怎么看？** RPC `toggle-focused` 返回 `{ ok, id, opened }`。DevTools 异步打开，`opened` 可能暂时为 `false`，以约 300 毫秒后的日志为准。
 
-## Releases
+## 发布
 
-Update `version` in `plugin.json`, commit the change, and push a matching tag such as `v1.1.1`. GitHub Actions packages the plugin and creates the release.
+更新 `plugin.json` 的 `version`，提交后推送对应的版本标签（如 `v1.1.1`）。GitHub Actions 会自动打包并创建 Release。
 
-## License
+## 许可证
 
 [AGPL-3.0](LICENSE)
