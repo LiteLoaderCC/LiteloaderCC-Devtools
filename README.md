@@ -1,33 +1,59 @@
-# DevTools on F12
+<h1 align="center">DevTools on F12</h1>
 
-[LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC) 官方插件，由 LiteLoaderCC 组织维护，与 Anthropic 无关。
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-在 Claude 窗口中按 F12（或 Ctrl/Cmd+Shift+I）打开独立的 DevTools 窗口，再按一次关闭。
+<p align="center">
+  <img src="icon.svg" width="180" height="180" alt="DevTools on F12">
+</p>
 
-## 安装
+<p align="center"><strong>Press F12 to open DevTools in a separate window for the current Claude view.</strong></p>
 
-先用 LiteLoaderCC 安装器开启注入，再从 [Releases](https://github.com/LiteLoaderCC/LiteloaderCC-devtools/releases) 下载 ZIP，把解压得到的 `devtools-plugin` 文件夹放进插件目录，重启 Claude：
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#shortcuts">Shortcuts</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="#releases">Releases</a> ·
+  <a href="#license">License</a>
+</p>
 
-- Windows：`%APPDATA%\LiteLoaderCC\plugins\`
-- macOS：`~/Library/Application Support/LiteLoaderCC/plugins/`
+An official [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC) plugin, maintained by the LiteLoaderCC organization. This project is not affiliated with Anthropic.
 
-之后有新版本时，可以在 Claude 设置窗的 LiteLoaderCC 主页更新。
+## Installation
 
-## 说明
+1. Make sure LiteLoaderCC is installed and enabled in Claude Desktop.
+2. Download the plugin ZIP from [GitHub Releases](https://github.com/LiteLoaderCC/LiteloaderCC-devtools/releases) and extract it.
+3. Move the entire `devtools-plugin` folder into the plugins directory for your platform, then restart Claude.
 
-- 快捷键在主进程通过 `before-input-event` 捕获，与页面的 contextIsolation/sandbox 无关。
-- 快捷键作用于当前接收键盘输入的 webContents。焦点在 DevTools 窗口内时不触发，请回到原窗口再按，或直接关闭 DevTools。
-- 在 Claude 设置窗的 LiteLoaderCC → DevTools on F12 中可以分别关闭两个快捷键，立即生效。
-- 以 `devTools: false` 创建的窗口或视图无法打开 DevTools，日志会显示 `isOpened=false`。
-- RPC `toggle-focused` 可用于脚本化排障，返回 `{ ok, id, opened }`。
-  DevTools 异步打开，`opened` 可能暂时为 `false`，以约 300ms 后的日志为准。
+| Platform | Default plugins directory |
+| --- | --- |
+| Windows | `%APPDATA%\LiteLoaderCC\plugins\` |
+| macOS | `~/Library/Application Support/LiteLoaderCC/plugins/` |
 
-日志位于 `<pluginHome>/plugin-host.log`，前缀为 `[devtools-plugin]`。
+For updates, open **Claude Settings → LiteLoaderCC**.
 
-## 发布
+## Shortcuts
 
-修改 `plugin.json` 的 `version`，提交后推送同名标签（如 `v1.1.1`），GitHub Actions 会自动打包并创建 Release。
+| Platform | Primary | Alternative |
+| --- | --- | --- |
+| Windows | <kbd>F12</kbd> | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> |
+| macOS | <kbd>F12</kbd> | <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> |
 
-## 许可证
+Click the Claude view you want to inspect, then press either shortcut. To close DevTools, return to the same Claude view and press the shortcut again, or close the DevTools window directly. The shortcuts do not fire while DevTools has focus.
+
+Under **Claude Settings → LiteLoaderCC → DevTools on F12**, you can turn each shortcut on or off independently. Changes take effect immediately.
+
+## Troubleshooting
+
+The plugin handles `before-input-event` in the main process for the `webContents` receiving keyboard input. This does not depend on the page’s `contextIsolation` or `sandbox` settings.
+
+- **DevTools won’t open:** Windows or views created with `devTools: false` cannot open DevTools. The log shows `isOpened=false`.
+- **Where to look:** Search for `[devtools-plugin]` in `<pluginHome>/plugin-host.log`.
+- **Checking the result in a script:** The `toggle-focused` RPC returns `{ ok, id, opened }`. Because DevTools opens asynchronously, `opened` can initially be `false`. Check the log entry written about 300 ms later.
+
+## Releases
+
+Update `version` in `plugin.json`, commit the change, and push a matching tag such as `v1.1.1`. GitHub Actions packages the plugin and creates the release.
+
+## License
 
 [AGPL-3.0](LICENSE)
