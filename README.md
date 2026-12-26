@@ -1,10 +1,17 @@
-# devtools-plugin
+# DevTools on F12
+
+[LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC) 官方插件，由 LiteLoaderCC 组织维护，与 Anthropic 无关。
 
 在 Claude 窗口中按 F12（或 Ctrl/Cmd+Shift+I）打开独立的 DevTools 窗口，再按一次关闭。
 
-## 启用
+## 安装
 
-安装器每次开启注入时会把本目录复制到 `<pluginHome>/devtools-plugin`，重启 Claude 后生效。
+先用 LiteLoaderCC 安装器开启注入，再从 [Releases](https://github.com/LiteLoaderCC/LiteloaderCC-devtools/releases) 下载 ZIP，把解压得到的 `devtools-plugin` 文件夹放进插件目录，重启 Claude：
+
+- Windows：`%APPDATA%\LiteLoaderCC\plugins\`
+- macOS：`~/Library/Application Support/LiteLoaderCC/plugins/`
+
+之后有新版本时，可以在 Claude 设置窗的 LiteLoaderCC 主页更新。
 
 ## 说明
 
@@ -16,3 +23,11 @@
   DevTools 异步打开，`opened` 可能暂时为 `false`，以约 300ms 后的日志为准。
 
 日志位于 `<pluginHome>/plugin-host.log`，前缀为 `[devtools-plugin]`。
+
+## 发布
+
+修改 `plugin.json` 的 `version`，提交后推送同名标签（如 `v1.1.1`），GitHub Actions 会自动打包并创建 Release。
+
+## 许可证
+
+[AGPL-3.0](LICENSE)
