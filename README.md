@@ -57,3 +57,7 @@
 ## 许可证
 
 [AGPL-3.0](LICENSE)
+
+---
+
+<p align="center"><strong>友情链接</strong> · <a href="https://linux.do/">LINUX DO</a></p>

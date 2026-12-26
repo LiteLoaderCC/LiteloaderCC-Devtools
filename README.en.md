@@ -57,3 +57,7 @@ Update `version` in `plugin.json`, commit the change, and push a matching tag su
 ## License
 
 [AGPL-3.0](LICENSE)
+
+---
+
+<p align="center"><strong>Community links</strong> · <a href="https://linux.do/">LINUX DO</a></p>
